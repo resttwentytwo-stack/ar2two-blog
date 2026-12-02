@@ -24,6 +24,20 @@ const tocItems = headings
 const formatDate = (date: Date) =>
   `${date.getUTCFullYear()} 年 ${date.getUTCMonth() + 1} 月 ${date.getUTCDate()} 日`;
 
+// 相關文章：先放 related 指定的（照填寫順序），不足 3 篇用最新已發佈文章補滿
+// 排除自己、草稿、寫錯的代號、重複的
+const allPosts = await getCollection('blog', ({ data }) => !data.draft);
+const byId = new Map(allPosts.map((p) => [p.id, p]));
+const picked: typeof allPosts = [];
+for (const id of post.data.related ?? []) {
+  const p = byId.get(id);
+  if (p && p.id !== post.id && !picked.includes(p)) picked.push(p);
+}
+const latest = allPosts
+  .filter((p) => p.id !== post.id && !picked.includes(p))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const relatedPosts = [...picked, ...latest].slice(0, 3);
+
 const pageURL = new URL(Astro.url.pathname, Astro.site).toString();
 
 // 封面三種比例的網址，只放進給 Google 看的資料，畫面上不顯示
@@ -119,6 +133,110 @@ const breadcrumbData = {
       <Content />
     </div>
   </article>
+
+  {
+    relatedPosts.length > 0 && (
+      <section class="related" aria-label="相關文章">
+        <h2 class="related-title">你可能也想看</h2>
+        <ul class="related-list">
+          {relatedPosts.map((p) => (
+            <li class="related-card">
+              <a class="related-link" href={`/blog/${p.id}/`}>
+                {p.data.cover && (
+                  <CoverImage cover={p.data.cover} sizes="(max-width: 600px) 100vw, 240px" />
+                )}
+                <span class="related-body">
+                  <span class="related-name">{p.data.title}</span>
+                  <time class="related-date" datetime={p.data.pubDate.toISOString().slice(0, 10)}>
+                    {formatDate(p.data.pubDate)}
+                  </time>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  <style>
+    /* 相關文章：電腦 3 張一排，手機 1 張一列 */
+    .related {
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .related-title {
+      margin: 0 0 1rem;
+      font-size: 1.2rem;
+    }
+
+    .related-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .related-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .related-link {
+      display: block;
+      height: 100%;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .related-link :global(.cover-img) {
+      border-radius: 0;
+    }
+
+    .related-body {
+      display: block;
+      padding: 0.75rem 0.9rem 0.9rem;
+    }
+
+    .related-name {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      font-weight: 700;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    .related-link:hover .related-name {
+      color: var(--accent);
+    }
+
+    .related-link:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: -2px;
+    }
+
+    .related-date {
+      display: block;
+      margin-top: 0.4rem;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    @media (max-width: 600px) {
+      .related-list {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 
   <style>
     /* 麵包屑：文章標題太長時只顯示一行，後面用「…」 */
