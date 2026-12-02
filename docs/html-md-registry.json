@@ -3,14 +3,16 @@
   "entries": [
     {"type": "pair", "md": "docs/manual.md", "target": "docs/manual.html"},
     {"type": "pair", "md": "CLAUDE.md", "target": "CLAUDE-overview.html"},
-    {"type": "pair", "md": "docs/blog-site-profile.md", "target": "docs/blog-site-profile.html"}
+    {"type": "pair", "md": "docs/blog-site-profile.md", "target": "docs/blog-site-profile.html"},
+    {"type": "exempt", "pattern": "docs/team/**/*.html", "reason": "AI 團隊給 Ken 看的報告網頁，沒有 MD 原稿（2026-10-28 Ken 同意）"}
   ],
   "non_spec": [
     {"pattern": "PROGRESS.md", "reason": "進度紀錄"},
     {"pattern": "docs/redesign-progress.md", "reason": "版面裝潢任務進度紀錄"},
     {"pattern": "src/content/blog/**", "reason": "部落格文章，屬於產品內容"},
     {"pattern": "docs/*-outline.md", "reason": "文章大綱，寫作過程的工作稿"},
-    {"pattern": "docs/*-progress.md", "reason": "任務進度檔"}
+    {"pattern": "docs/*-progress.md", "reason": "任務進度檔"},
+    {"pattern": "docs/team/**", "reason": "AI 團隊各角色的工作成果與專案簡介"}
   ],
   "ignore_dirs": []
 }

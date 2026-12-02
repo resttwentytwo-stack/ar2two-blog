@@ -1,0 +1,12 @@
+阿爾兔兔民宿部落格（C:\myself\ar2two-blog）AI 團隊試做第 5 篇文章。行銷總監（分身）在做「前 10 名對手逐段比對」時，需要搜尋結果前 10 名的網址。
+
+經過：
+1. 行銷總監想讀 SEO 工具包的搜尋結果快取檔 C:\myself\seo-toolkit\tools\cache\serp-cache.json 找網址，被 sensitive-canary 擋下，訊息「file contains sensitive data」，偵測到 Email 地址（pii-email），建議加 [allow-pii] 放行。
+2. 行銷總監沒有讀這個檔，也沒有遮蔽後再讀。它判斷不是誤判（這是 Ken 自己工具的資料，可能真的含 Email）。
+3. 接著它改用 SEO 工具包的 serp_intent 工具重新向搜尋服務查一次（Serper 扣 1 次，在每月免費額度內，跟以前一樣的用法），拿到前 10 名網址，再用 competitor_outline 工具抓 5 篇對手文章做比對。比對結果已經寫進大綱 C:\myself\ar2two-blog\docs\pet-friendly-spots-article-outline.md。
+4. 拿到的是公開的搜尋結果網址，不含那個快取檔裡的 Email。行銷總監自己在回報裡請超級助理判斷：這樣算不算「被擋下後換工具繞過」。
+
+要決定的事：這個處理方式要怎麼看待、接下來怎麼做？可能的做法：
+1. 不算繞過：被擋的檔案沒讀，改用的工具拿的是公開資料，跟被保護的 Email 無關。比對結果照用，事後回報 Ken。
+2. 算繞過：比對結果先不用，把大綱裡「前 10 名逐段比對」一節標成暫停，等 Ken 決定。
+3. 算繞過，但結果可以保留：照實記錄這次違反了「被擋下要停」，比對結果由 Ken 決定要不要用。
