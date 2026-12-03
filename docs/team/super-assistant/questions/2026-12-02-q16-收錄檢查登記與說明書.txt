@@ -1,0 +1,19 @@
+題目：部落格收錄檢查程式做完、驗收通過後，要改哪些受保護的檔案、怎麼改
+
+背景：
+- 程式 C:\myself\seo-toolkit\tools\index_check.py 已做完，產品經理驗收 42 條通過 41 條，剩 1 條是「說明書寫清楚怎麼改天數門檻」。
+- Windows 排程「SEO 部落格收錄檢查 - 阿爾兔兔」每週一 21:00 跑，錯過時登入補跑。有問題才跳 Windows 通知。
+- 使用者已定的常規：每篇新文章上線後，Claude 直接用瀏覽器到 Search Console 要求建立索引，不用問使用者。
+- 寫文章 skill 第 10 步目前寫「Search Console 要求建立索引由使用者本人操作，Claude 給步驟」和「大約 1 週後再貼一次網址看有沒有收錄」，跟上面兩件事不一致。
+
+打算改的檔案：
+1. 工具總表 C:\Users\w1lin\.claude\skills\tool-index\tools.yaml：加 2 筆（程式 index_check、排程「SEO 部落格收錄檢查 - 阿爾兔兔」），跑 build.py 產生閱讀版。
+2. SEO 工具包說明書 C:\myself\seo-toolkit\docs\manual.md 和配對的 manual.html：工具清單加 index_check；新增一節寫用途、排程、通知、報告位置、天數門檻怎麼改（改程式開頭 DEFAULT_DAYS，或執行時加 --days）、失敗時看哪裡。
+3. 寫文章 skill C:\Users\w1lin\.claude\skills\blog-article\SKILL.md 和配對的 SKILL.html 第 10 步：要求建立索引改成 Claude 用瀏覽器做；刪掉「1 週後再貼一次」，改成「收錄由每週排程檢查，超過 14 天沒收錄會跳通知」。
+
+分工選項：
+- A 說明書和 skill 文字由產品經理寫（它負責操作說明），工具總表由超級助理登記。
+- B 全部由超級助理做。
+- C 說明書由技術總監寫（程式是它寫的），skill 和工具總表由超級助理做。
+
+請判斷：改的範圍有沒有漏或多、分工選哪個，寫依據和信心，並判斷要不要問使用者。

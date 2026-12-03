@@ -1,0 +1,20 @@
+題目：部落格專案裡 5 個決策長題目檔、1 個進度檔 commit，要不要推上 GitHub
+
+情況：
+- 專案 C:\myself\ar2two-blog，推上 GitHub 會觸發正式部落格 https://blog.ar2two.com 自動重新部署。這次要推的內容都不是文章，網站頁面不會改變。
+- 5 個題目檔還沒 commit，都是超級助理這個視窗寫的：
+  - docs\team\super-assistant\questions\2026-12-02-q12-誤推別的視窗檔案.txt
+  - docs\team\super-assistant\questions\2026-12-02-q13-收錄檢查程式做法.txt
+  - docs\team\super-assistant\questions\2026-12-02-q14-收錄檢查規格待定.txt
+  - docs\team\super-assistant\questions\2026-12-02-q15-收錄檢查天數門檻.txt
+  - docs\team\super-assistant\questions\2026-12-02-q16-收錄檢查登記與說明書.txt
+- 另外有 1 個已 commit、還沒推的 commit 28b1bf0（進度檔加一行紀錄），也是這個視窗做的。
+- 同一個專案裡還有另一個視窗（寫第 6 篇、親子文章）沒 commit 的草稿、照片、大綱，這次不碰。
+- 之前同一類工作文件（10-27 的題目檔 q1～q11）已經 commit 並推上 GitHub。
+
+選項：
+1. 這 5 個題目檔指名 commit，連同 28b1bf0 一起推上 GitHub。
+2. 只 commit 不推，等下次有文章要上線時一起推，少一次部署。
+3. 題目檔不 commit，只推 28b1bf0。
+
+請選一個，寫出依據和信心，並判斷要不要問使用者。
