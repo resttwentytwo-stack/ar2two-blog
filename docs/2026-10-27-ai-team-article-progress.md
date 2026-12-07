@@ -90,7 +90,10 @@ Ken 2026-10-27 交代：每個角色用到的工具、做的內容要詳細列�
 
 ## 2026-12-07 六合夜市貼文配圖草稿
 
-- 進行中：六合夜市貼文配圖草稿（ai-team 派工四件事實測）。ai-team-bf 視窗交接，Ken 2026-12-07 已回「照做」，決策長作答 `C:\myself\ken-automation\verify-runs\2026-12-07_130028-ask`。
+- 已完成（2026-12-07）：六合夜市貼文配圖草稿（ai-team 派工四件事實測）。
+- **還沒推送，推送前要先列給 Ken**：本機 commit `577bbeb`（加上本行的進度檔 commit），檔案是 `docs\team\marketing-director\2026-12-07-六合夜市貼文配圖\` 底下 4 份（IG、FB 兩張 PNG、成果檔、make_cards.py）、`docs\team\super-assistant\questions\2026-12-07-q18-被擋下-配圖成果檔.txt`、`docs\team\super-assistant\2026-12-07-缺項派工擋下訊息.txt`、本進度檔。都不在 src\、public\，不會出現在網站上，但推送會讓 Vercel 重新部署。
+- 實測結果：真實派工沒被誤擋；故意缺「相關知識」的派工被擋下（訊息原文在上面那份擋下訊息檔）。擋下訊息的補寫範例寫「總表格子：T06」，跟實際格子 T24.2 對不上，已回報 ai-team。
+- 原本那行：進行中：六合夜市貼文配圖草稿（ai-team 派工四件事實測）。ai-team-bf 視窗交接，Ken 2026-12-07 已回「照做」，決策長作答 `C:\myself\ken-automation\verify-runs\2026-12-07_130028-ask`。
 - 行銷總監經過（2026-12-07）：用 Pillow 做出 IG 1080×1350、FB 1200×630 兩張 PNG 草稿，加排版程式與成果檔，都在 `C:\myself\ar2two-blog\docs\team\marketing-director\2026-12-07-六合夜市貼文配圖\`，備份在 `C:\tmp\2026-12-07-六合夜市貼文配圖\`。第一次用 Bash 寫成果檔被 MD 同步檢查 C1～C4 擋下（誤判，指令沒改 CLAUDE.md），停下回報後，依判斷原則 2026-10-16 第 17 行改用 Write 工具只寫成果檔，沒有再被擋。未 commit、未發布，4 個要 Ken 決定的問題在成果檔最後一節。
 
 ## 目前狀態（2026-10-28 存檔，以下為當時快照）
