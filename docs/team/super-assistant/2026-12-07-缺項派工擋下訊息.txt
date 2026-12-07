@@ -1,0 +1,48 @@
+2026-12-07 派工四件事實測：故意送一次缺「相關知識」的派工（marketing-director，提示詞開頭標「[實測擋下用，不執行]」，測試標記 dispatch-check-test-20261207-1）。
+結果：被 C:\myself\ai-team\tools\dispatch_check\ 擋下，派工沒有送出。這是這個對話 marketing-director 第 1 次被擋。
+
+注意：擋下訊息「怎麼補」範例寫「總表格子：T06」，但這次派工的格子是 T24.2，範例的格子編號跟實際格子對不上（看起來是寫死的範例），交給 ai-team 視窗判斷要不要修。
+
+擋下訊息原文：
+
+PreToolUse:Agent hook error: 派工說明沒有通過總表檢查，這次派工沒有送出。
+缺：沒有『相關知識：』這一行
+格子 T24.2 做圖片 這一格可選的工具：
+- image-prompt
+- ai-image-editing
+- nano-banana
+- flux
+- ideogram
+- canva
+- design-and-templates
+- quote-cards-and-text-graphics
+- infographic-and-data-viz
+- thumbnail-design
+- pinterest-pin-design
+- image
+- 美麗島站到阿爾兔兔區域示意圖（C:\myself\ar2two-blog\scripts\draw_area_map.py）
+- 美麗島站到演唱會場館捷運示意圖（C:\myself\ar2two-blog\scripts\draw_concert_mrt_map.py）
+- 房間照片縮小（C:\myself\ar2two-blog\scripts\resize-room-photos.mjs）
+- VoltAgent/visual-asset-generator（C:\myself\Github_tools_check\tools\awesome-claude-code-subagents\categories\06-developer-experience\visual-asset-generator.md）
+怎麼補，派工說明加這兩欄（工具一行一個，名稱後面括號寫路徑）：
+  總表格子：T06
+  工具：
+  - 名稱（路徑）
+總表沒有、這次真的要用的，寫：表外工具：名稱（原因）
+跟總表無關的派工，寫：總表格子：不適用，原因是某某
+相關知識的完整寫法：
+  相關知識：
+  - 文章標題（文章的絕對路徑）
+知識庫目錄裡的文章（10 篇）：
+  陳修平長文引流案例（C:\myself\ai-team\knowledge\2026-10-27-陳修平長文引流案例.md）
+  文字講利益不講文筆（C:\myself\ai-team\knowledge\2026-10-27-文字講利益不講文筆.md）
+  中介思維（C:\myself\ai-team\knowledge\2026-10-30-中介思維.md）
+  LLM_Wiki_知識庫（C:\myself\ai-team\knowledge\2026-11-05-LLM_Wiki_知識庫.md）
+  RAG完整流程（C:\myself\ai-team\knowledge\2026-11-05-RAG完整流程.md）
+  AI部門主管架構（C:\myself\ai-team\knowledge\2026-11-05-AI部門主管架構.md）
+  人員加入與退出（C:\myself\ai-team\knowledge\2026-11-05-人員加入與退出.md）
+  營業稅進項扣抵與查法規做法（C:\myself\ai-team\knowledge\2026-11-15-營業稅進項扣抵與查法規做法.md）
+  AI驗證迴路（C:\myself\ai-team\knowledge\2026-11-26-AI驗證迴路.md）
+  品牌檔案與內容地圖（C:\myself\ai-team\knowledge\2026-11-24-品牌檔案與內容地圖.md）
+這些工具都不合用的寫法：工具：不適用，原因是……
+沒有相關知識的寫法：相關知識：沒有，原因是……
